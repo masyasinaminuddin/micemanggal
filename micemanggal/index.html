@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MI Cemanggal</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@100;300&family=Ubuntu:wght@300;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- fav icon -->
+    <link rel="icon" type="image/png" href="assets/img/logo-mi.png" />
+    <!-- script icon -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="assets/js/galeri-dinamis.js"></script>
+    <!-- css -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <a href="#" class="navbar-logo" id="home">MI Cemanggal</a>
+      <div class="navbar-nav">
+        <a href="#home">Home</a>
+
+        <div class="nav-dropdown">
+          <button
+            class="dropdown-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Profil <span class="dropdown-arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="pages/profil.html">Madrasah</a>
+            <a href="#visi-misi">Visi dan Misi</a>
+            <a href="pages/struktur.html">Struktur Organisasi</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button
+            class="dropdown-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Publikasi <span class="dropdown-arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="pages/berita.html">Berita</a>
+            <a href="#galeri">Galeri</a>
+            <a href="#agenda">Agenda Kegiatan</a>
+          </div>
+        </div>
+
+        <a href="pages/ppdb.html" id="ppdb,daftar">PPDB</a>
+      </div>
+      <div class="navbar-extra">
+        <a href="#" id="search"><i data-feather="search"></i></a>
+        <a href="#" id="akun"><i data-feather="user">Login</i></a>
+        <a href="#" id="menu"><i data-feather="menu"></i></a>
+      </div>
+    </nav>
+
+    <!--Isi-->
+    <section class="hero" id="home">
+      <main class="content">
+        <a href="#">Selamat Datang</a>
+        <h1>MI Cemanggal</h1>
+        <a href="pages/ppdb.html" class="cta">Daftar</a>
+      </main>
+    </section>
+
+    <!-- Isi 2: Kepala Madrasah -->
+    <section class="about" id="about">
+      <div class="about-container">
+        <!-- Foto Profil Melingkar dengan Bingkai -->
+        <div class="about-avatar-wrapper">
+          <div class="about-avatar">
+            <img src="assets/img/kepsek1.jpg" alt="Kepala Madrasah" />
+          </div>
+        </div>
+
+        <!-- Kutipan / Sambutan Singkat -->
+        <div class="about-quote-box">
+          <i class="fa-solid fa-quote-left quote-icon" aria-hidden="true"></i>
+          <blockquote class="about-quote">
+            "Madrasah MI Cemanggal didirikan untuk tafaqquh fid din (belajar
+            ilmu agama) serta memadukannya dengan IPTEK (ilmu pengetahuan
+            teknologi)"
+          </blockquote>
+        </div>
+
+        <!-- Nama & Jabatan -->
+        <div class="about-author">
+          <h3>Machfuri, S.Pd.I</h3>
+          <span>KEPALA MADRASAH</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Isi 3: Visi & Misi -->
+    <section class="visi-misi" id="visi-misi">
+      <div class="vm-header">
+        <span class="vm-subtitle">LANDASAN KAMI</span>
+        <h2 class="vm-title">Visi &amp; Misi Madrasah</h2>
+        <div class="vm-line"></div>
+      </div>
+
+      <div class="vm-container">
+        <!-- Kolom Kiri: Kartu Visi -->
+        <div class="visi-card">
+          <div class="visi-card-header">
+            <div class="visi-icon-box">
+              <i class="fa-regular fa-lightbulb"></i>
+            </div>
+            <div class="visi-heading-group">
+              <h3>VISI</h3>
+              <span class="visi-divider"></span>
+            </div>
+          </div>
+
+          <blockquote class="visi-quote">
+            "Terwujudnya Generasi Islam Berakidah Ahlussunnah Waljamaah,
+            Berakhlakul Karimah dan Berprestasi"
+          </blockquote>
+
+          <div class="visi-tags">
+            <span>Islami</span>
+            <span>Aswaja</span>
+            <span>Akhlakul Karimah</span>
+            <span>Berprestasi</span>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Daftar Misi -->
+        <div class="misi-content">
+          <div class="misi-header">
+            <div class="misi-icon-box">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h3>MISI</h3>
+          </div>
+
+          <ul class="misi-list">
+            <li>
+              <span class="misi-number">1</span>
+              <p>
+                Menyelenggarakan pendidikan yang berkualitas dalam pencapaian
+                prestasi akademik dan non akademik.
+              </p>
+            </li>
+            <li>
+              <span class="misi-number">2</span>
+              <p>
+                Mewujudkan pembelajaran dan pembiasaan dalam mempelajari
+                Al-Qur'an dan menjalankan ajaran agama Islam.
+              </p>
+            </li>
+            <li>
+              <span class="misi-number">3</span>
+              <p>
+                Menyelenggarakan pendidikan yang berkualitas dalam pencapaian
+                akademik.
+              </p>
+            </li>
+            <li>
+              <span class="misi-number">4</span>
+              <p>
+                Mewujudkan pembentukan karakter Islami yang mampu
+                mengaktualisasikan diri dalam masyarakat.
+              </p>
+            </li>
+            <li>
+              <span class="misi-number">5</span>
+              <p>
+                Menyelenggarakan tata kelola madrasah yang efektif, efisien,
+                transparan, dan akuntabel.
+              </p>
+            </li>
+            <li>
+              <span class="misi-number">6</span>
+              <p>
+                Menghidupkan pola pikir ilmiah berdasarkan Al-Qur'an dan
+                As-Sunnah.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Isi 4: Kabar Madrasah -->
+    <section class="kabar-section" id="kabar">
+      <div class="kabar-container">
+        <div class="kabar-header">
+          <h2>Kabar Madrasah</h2>
+        </div>
+
+        <!-- Kartu dibuat oleh assets/js/kabar.js -->
+        <div class="kabar-grid" id="kabarGrid">
+          <div class="kabar-skeleton"></div>
+          <div class="kabar-skeleton"></div>
+          <div class="kabar-skeleton"></div>
+        </div>
+
+        <div class="kabar-footer">
+          <a href="pages/berita.html" class="kabar-archive">
+            Berita Lainnya <i data-feather="arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Isi 5: Galeri Kegiatan -->
+    <section class="galeri-section" id="galeri">
+      <div class="galeri-container">
+        <!-- Header Section -->
+        <div class="galeri-header">
+          <div class="galeri-title-group">
+            <h2>Galeri Kegiatan</h2>
+            <div class="galeri-line"></div>
+            <p>Dokumentasi aktivitas murid dan madrasah.</p>
+          </div>
+          <a href="pages/galeri.html" class="galeri-more">
+            Lihat Selengkapnya <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Grid 2x2 Galeri -->
+        <div class="galeri-grid" id="galeri-grid" data-limit="4">
+          <!-- Item 1 -->
+          <div
+            class="galeri-card"
+            onclick="
+              openLightbox(
+                'assets/img/kepsek.jpg',
+                'Machfuri, S.Pd.I',
+                'Kepala Madrasah MI Cemanggal',
+              )
+            "
+          >
+            <img src="assets/img/cokro.jpeg" alt="Kepala Madrasah" />
+            <div class="galeri-hover-icon">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+            <div class="galeri-overlay">
+              <span class="galeri-badge">Machfuri, S.Pd.I</span>
+              <h3>Kepala Madrasah MI Cemanggal</h3>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div
+            class="galeri-card"
+            onclick="
+              openLightbox('assets/img/hero1.jpg', 'EKSTRA PMR', 'Ekstra PMR')
+            "
+          >
+            <img src="assets/img/hero1.jpg" alt="Ekstra PMR" />
+            <div class="galeri-hover-icon">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+            <div class="galeri-overlay">
+              <span class="galeri-badge">EKSTRA PMR</span>
+              <h3>Ekstra PMR</h3>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div
+            class="galeri-card"
+            onclick="
+              openLightbox(
+                'assets/img/cokro.jpeg',
+                'EKSTRA PAGAR NUSA',
+                'Ekstra Pencak Silat',
+              )
+            "
+          >
+            <img src="assets/img/cokro.jpeg" alt="Ekstra Pencak Silat" />
+            <div class="galeri-hover-icon">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+            <div class="galeri-overlay">
+              <span class="galeri-badge">EKSTRA PAGAR NUSA</span>
+              <h3>Ekstra Pencak Silat</h3>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div
+            class="galeri-card"
+            onclick="
+              openLightbox(
+                'assets/img/hero1.jpg',
+                'LPB KALIGRAFI',
+                'LPB Kaligrafi',
+              )
+            "
+          >
+            <img src="assets/img/hero1.jpg" alt="LPB Kaligrafi" />
+            <div class="galeri-hover-icon">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+            <div class="galeri-overlay">
+              <span class="galeri-badge">LPB KALIGRAFI</span>
+              <h3>LPB Kaligrafi</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal Lightbox Full Page (Taruh sebelum penutup </body>) -->
+    <div
+      id="galeriLightbox"
+      class="lightbox-modal"
+      onclick="closeLightbox(event)"
+    >
+      <span class="lightbox-close" onclick="closeLightbox(event, true)"
+        >&times;</span
+      >
+      <div class="lightbox-content">
+        <img id="lightboxImg" src="" alt="Preview Full Page" />
+        <div class="lightbox-caption">
+          <span id="lightboxBadge" class="galeri-badge"></span>
+          <h3 id="lightboxTitle"></h3>
+        </div>
+      </div>
+    </div>
+
+    <!--footer-->
+    <footer class="footer">
+      <div class="sosmed">
+        <a href="https://www.instagram.com/micemanggal/"
+          ><i class="fa-brands fa-instagram fa-xl"></i
+        ></a>
+        <a href="#"><i class="fa-brands fa-facebook-f fa-xl"></i></a>
+        <a href="https://wa.me/+6283104486881"
+          ><i class="fa-brands fa-whatsapp fa-xl"></i
+        ></a>
+      </div>
+      <div class="links">
+        <a href="#home">Home</a>
+        <a href="pages/profil.html">Profil</a>
+        <a href="pages/galeri.html">Galeri</a>
+        <a href="pages/berita.html">Berita</a>
+        <a href="pages/ppdb.html">PPDB</a>
+      </div>
+      <div class="credit">
+        <p>
+          Created by
+          <a href="https://www.facebook.com/yasin.essamarany">MI Cemanggal</a>
+          | &copy; 2026
+        </p>
+      </div>
+    </footer>
+    <button onclick="topFunction()" id="myBtn" title="Go to top">
+      <a href="#" id="#"><i data-feather="chevron-up"></i></a>
+    </button>
+    <!-- script -->
+    <script>
+      feather.replace();
+    </script>
+    <script
+      src="https://kit.fontawesome.com/7f6201ae28.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

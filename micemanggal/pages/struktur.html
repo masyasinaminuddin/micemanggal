@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Struktur Organisasi | MI Cemanggal</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@100;300&family=Ubuntu:wght@300;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- fav icon -->
+    <link rel="icon" type="image/png" href="assets/img/logo-mi.png" />
+    <!-- script icon -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <!-- css -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <a href="../index.html" class="navbar-logo">MI Cemanggal</a>
+      <div class="navbar-nav">
+        <a href="../index.html#home">Home</a>
+
+        <div class="nav-dropdown">
+          <button
+            class="dropdown-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Profil <span class="dropdown-arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="profil.html">Madrasah</a>
+            <a href="../index.html#visi-misi">Visi dan Misi</a>
+            <a href="struktur.html">Struktur Organisasi</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button
+            class="dropdown-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Publikasi <span class="dropdown-arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="berita.html">Berita</a>
+            <a href="../index.html#galeri">Galeri</a>
+            <a href="../index.html#agenda">Agenda Kegiatan</a>
+          </div>
+        </div>
+
+        <a href="ppdb.html">PPDB</a>
+      </div>
+      <div class="navbar-extra">
+        <a href="#" id="search"><i data-feather="search"></i></a>
+        <a href="#" id="akun"><i data-feather="user"></i></a>
+        <a href="#" id="menu"><i data-feather="menu"></i></a>
+      </div>
+    </nav>
+
+    <!-- Isi -->
+    <main class="struktur-main">
+      <header class="struktur-head">
+        <h1>Struktur Organisasi</h1>
+        <div class="garis"></div>
+      </header>
+
+      <figure class="struktur-figure">
+        <img
+          src="../assets/img/struktur.jpg"
+          alt="Struktur Organisasi MI Cemanggal Tahun Ajaran 2026/2027"
+          onclick="
+            openLightbox(
+              '../assets/img/struktur.jpg',
+              'STRUKTUR',
+              'Struktur Organisasi MI Cemanggal 2026/2027',
+            )
+          "
+        />
+        <figcaption>Klik gambar untuk memperbesar.</figcaption>
+      </figure>
+    </main>
+
+    <!-- Lightbox -->
+    <div
+      id="galeriLightbox"
+      class="lightbox-modal"
+      onclick="closeLightbox(event)"
+    >
+      <span class="lightbox-close" onclick="closeLightbox(event, true)"
+        >&times;</span
+      >
+      <div class="lightbox-content">
+        <img id="lightboxImg" src="" alt="Preview Full Page" />
+        <div class="lightbox-caption">
+          <span id="lightboxBadge" class="galeri-badge"></span>
+          <h3 id="lightboxTitle"></h3>
+        </div>
+      </div>
+    </div>
+
+    <!--footer-->
+    <footer class="footer">
+      <div class="sosmed">
+        <a href="https://www.instagram.com/micemanggal/"
+          ><i class="fa-brands fa-instagram fa-xl"></i
+        ></a>
+        <a href="#"><i class="fa-brands fa-facebook-f fa-xl"></i></a>
+        <a href="https://wa.me/+6285800645884"
+          ><i class="fa-brands fa-whatsapp fa-xl"></i
+        ></a>
+      </div>
+      <div class="links">
+        <a href="../index.html#home">Home</a>
+        <a href="profil.html">Profil</a>
+        <a href="../index.html#galeri">Galeri</a>
+        <a href="berita.html">Berita</a>
+        <a href="ppdb.html">PPDB</a>
+      </div>
+      <div class="credit">
+        <p>
+          Created by
+          <a href="https://www.facebook.com/yasin.essamarany">MI Cemanggal</a>
+          | &copy; 2026
+        </p>
+      </div>
+    </footer>
+
+    <button onclick="topFunction()" id="myBtn" title="Go to top">
+      <a href="#" id="#"><i data-feather="chevron-up"></i></a>
+    </button>
+
+    <script>
+      feather.replace();
+    </script>
+    <script
+      src="https://kit.fontawesome.com/7f6201ae28.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

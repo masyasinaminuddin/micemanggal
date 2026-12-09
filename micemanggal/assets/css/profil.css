@@ -1,0 +1,292 @@
+/* =========================================
+   HALAMAN PROFIL (pages/profil.html)
+   Dimuat SETELAH style.css
+   ========================================= */
+
+.profil-page {
+  background-color: #f8fafc;
+}
+
+/* Progress baca di atas halaman */
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0;
+  background-color: #facc15;
+  z-index: 10000;
+  transition: width 0.1s linear;
+}
+
+/* Wrapper (jarak atas agar tidak tertutup navbar fixed) */
+.profil-section {
+  padding: 7.5rem 7% 4rem;
+  min-height: 85vh;
+}
+
+/* Kartu utama */
+.profil-card {
+  max-width: 1280px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* Header hijau muda */
+.profil-header {
+  background-color: #e8fdf3;
+  border-bottom: 1px solid #c8f0dc;
+  padding: 3.2rem 1.5rem;
+  text-align: center;
+}
+
+.profil-header h1 {
+  font-family: "Roboto", "Ubuntu", sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #005030;
+  letter-spacing: 0.5px;
+}
+
+/* Isi */
+.profil-body {
+  padding: 3.5rem 4.5rem 4rem;
+  font-family: "Roboto", sans-serif;
+}
+
+.profil-body p {
+  font-family: "Roboto", sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #6b7280;
+  text-align: justify;
+  margin-bottom: 1.5rem;
+}
+
+.profil-body em {
+  font-family: "Roboto", sans-serif;
+  color: #14532d;
+}
+
+/* Gambar + keterangan */
+.profil-figure {
+  margin: 0 0 1.8rem;
+  max-width: 600px;
+}
+
+.profil-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  cursor: zoom-in;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.profil-figure img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+}
+
+.profil-figure figcaption {
+  margin-top: 0.5rem;
+  font-family: "Roboto", sans-serif;
+  font-size: 1rem;
+  color: #6b7280;
+}
+
+/* Sub judul */
+.profil-subtitle {
+  font-family: "Roboto", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #14532d;
+  margin: 2.8rem 0 1.2rem;
+  padding-bottom: 0.6rem;
+  position: relative;
+}
+
+.profil-subtitle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: #eab308;
+}
+
+/* Tabel identitas */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.profil-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Roboto", sans-serif;
+  font-size: 1.05rem;
+}
+
+.profil-table th,
+.profil-table td {
+  font-family: "Roboto", sans-serif;
+  padding: 0.95rem 1.2rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.profil-table tr:last-child th,
+.profil-table tr:last-child td {
+  border-bottom: none;
+}
+
+.profil-table th {
+  width: 32%;
+  background-color: #f0fdf4;
+  color: #14532d;
+  font-weight: 700;
+}
+
+.profil-table td {
+  color: #475569;
+}
+
+.profil-table td a {
+  color: #15803d;
+  font-weight: 500;
+}
+
+.profil-table td a:hover {
+  text-decoration: underline;
+}
+
+/* Fasilitas */
+.fasilitas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.fasilitas-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.2rem 1.3rem;
+  background-color: #f0fdf4;
+  border: 1px solid #dcfce7;
+  border-radius: 12px;
+  color: #14532d;
+  font-family: "Roboto", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.fasilitas-item span {
+  font-family: "Roboto", sans-serif;
+}
+
+.fasilitas-item:hover {
+  transform: translateY(-4px);
+  background-color: #dcfce7;
+  box-shadow: 0 8px 18px rgba(22, 101, 52, 0.12);
+}
+
+.fasilitas-item i {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  color: #15803d;
+}
+
+/* Animasi muncul saat scroll (diatur profil.js) */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.js-reveal .reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .profil-body {
+    padding: 3rem 2.5rem;
+  }
+
+  .fasilitas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .profil-section {
+    padding: 6.5rem 4% 3rem;
+  }
+
+  .profil-header {
+    padding: 2.4rem 1rem;
+  }
+
+  .profil-header h1 {
+    font-size: 2.6rem;
+  }
+
+  .profil-body {
+    padding: 2rem 1.4rem 2.5rem;
+  }
+
+  .profil-body p {
+    font-size: 1.5rem;
+    text-align: left;
+  }
+
+  .profil-subtitle {
+    font-size: 2.1rem;
+  }
+
+  .profil-table {
+    font-size: 1.4rem;
+  }
+
+  .profil-table th {
+    width: 40%;
+  }
+
+  .fasilitas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fasilitas-item {
+    font-size: 1.4rem;
+  }
+
+  .profil-figure figcaption {
+    font-size: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

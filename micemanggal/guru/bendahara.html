@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bendahara | MI Cemanggal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- fav icon -->
+    <link rel="icon" type="image/png" href="../assets/img/logo-mi.png" />
+    <script src="https://unpkg.com/feather-icons"></script>
+    <!-- Pustaka Excel (.xlsx). Jika offline, simpan salinannya di guru/assets/xlsx.full.min.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+      window.XLSX ||
+        document.write('<script src="assets/xlsx.full.min.js"><\/script>');
+    </script>
+    <link rel="stylesheet" href="assets/bendahara.css" />
+    <!-- tambahan: ringkasan per sumber dana & halaman Administrasi Murid -->
+    <link rel="stylesheet" href="assets/bendahara-spp.css?v=20261207c" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="#dashboard" class="brand"
+        ><i data-feather="credit-card"></i> Bendahara</a
+      >
+      <button id="toggle" aria-label="Buka menu">
+        <i data-feather="menu"></i>
+      </button>
+      <span class="sp"></span>
+      <span
+        class="sync"
+        id="sync"
+        title="Data diambil dari database yang sama dengan panel admin"
+        >Menyambung...</span
+      >
+      <button id="refresh" aria-label="Muat ulang data" title="Muat ulang data">
+        <i data-feather="refresh-cw"></i>
+      </button>
+      <a href="../index.html" class="msg" target="_blank"
+        ><i data-feather="globe"></i> <span>Lihat Website</span></a
+      >
+      <button id="logout" aria-label="Keluar">
+        <i data-feather="log-out"></i>
+      </button>
+    </header>
+
+    <aside class="side" id="side">
+      <div class="user">
+        <div class="avatar" id="avatar">B</div>
+        <div><b id="uname">Bendahara</b><small>Online</small></div>
+      </div>
+      <div class="mh">Menu Bendahara</div>
+      <ul id="menu"></ul>
+    </aside>
+
+    <main id="view"></main>
+
+    <div class="ov" id="ov">
+      <div
+        class="md"
+        id="md"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mt"
+      >
+        <h3 id="mt"></h3>
+        <form id="form"></form>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <input
+      type="file"
+      id="impXlsx"
+      accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+      hidden
+    />
+
+    <script src="assets/bendahara.js?v=20261207c"></script>
+  </body>
+</html>

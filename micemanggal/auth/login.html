@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masuk | MI Cemanggal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- fav icon -->
+    <link rel="icon" type="image/png" href="assets/img/logo-mi.png" />
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <main class="card">
+      <!-- Panel kiri -->
+      <section class="brand">
+        <a href="../index.html" class="logo">MI <span>Cemanggal</span></a>
+        <div class="brand-body">
+          <p class="eyebrow gold">Panel madrasah</p>
+          <h1>Selamat datang kembali, pendidik MI Cemanggal.</h1>
+          <p class="lead">
+            Masuk untuk mengelola data murid, dokumen administrasi kelas, dan
+            penilaian dalam satu tempat.
+          </p>
+          <div class="note">
+            <p class="note-t"><i data-feather="shield"></i> Data Anda aman</p>
+            <p>
+              Akun dan kata sandi dikelola oleh admin madrasah. Kata sandi
+              disimpan dalam bentuk terenkripsi.
+            </p>
+          </div>
+        </div>
+        <p class="copy">&copy; 2026 MI Cemanggal</p>
+      </section>
+
+      <!-- Panel kanan -->
+      <section class="form-side">
+        <a href="../index.html" class="back"
+          ><i data-feather="chevron-left"></i> Kembali ke beranda</a
+        >
+        <p class="eyebrow">Akses panel</p>
+        <h2>Pilih peran &amp; masuk</h2>
+        <p class="sub">Admin dan guru masuk dengan akun masing-masing.</p>
+
+        <div class="tabs" role="tablist" aria-label="Peran">
+          <button
+            type="button"
+            role="tab"
+            class="tab on"
+            data-role="admin"
+            aria-selected="true"
+          >
+            <i data-feather="settings"></i> Admin
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="tab"
+            data-role="guru"
+            aria-selected="false"
+          >
+            <i data-feather="user"></i> Guru
+          </button>
+          <button type="button" role="tab" class="tab" data-role="bendahara">
+            <i data-feather="dollar-sign"></i> Bendahara
+          </button>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="alert" id="alert" role="alert" hidden></div>
+
+          <div class="fld">
+            <label for="akun" id="lblAkun">Username admin</label>
+            <input
+              id="akun"
+              name="akun"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="admin"
+              required
+            />
+          </div>
+          <div class="fld">
+            <label for="pw">Kata sandi</label>
+            <div class="pw">
+              <input
+                id="pw"
+                name="pw"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Masukkan kata sandi"
+                required
+              />
+              <button type="button" id="eye" aria-label="Tampilkan kata sandi">
+                <i data-feather="eye"></i>
+              </button>
+            </div>
+            <small id="hint"
+              >Gunakan username dan kata sandi administrator.</small
+            >
+          </div>
+
+          <button class="go" id="go" type="submit">
+            <span id="goTxt">Masuk ke Panel Admin</span>
+            <i data-feather="arrow-right"></i>
+          </button>
+        </form>
+
+        <p class="help">
+          Butuh bantuan?
+          <a href="https://wa.me/+6287831240136" target="_blank" rel="noopener"
+            >Hubungi admin via WhatsApp</a
+          >
+        </p>
+      </section>
+    </main>
+    <script src="login.js"></script>
+  </body>
+</html>

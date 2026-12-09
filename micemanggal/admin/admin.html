@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administrator | MI Cemanggal</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- fav icon -->
+    <link rel="icon" type="image/png" href="assets/img/logo-mi.png" />
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="assets/admin.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="#dashboard" class="brand">Administrator</a>
+      <button id="toggle" aria-label="Buka menu">
+        <i data-feather="menu"></i>
+      </button>
+      <span class="sp"></span>
+      <a href="../index.html" class="msg" target="_blank"
+        ><i data-feather="globe"></i> <span>Lihat Website</span></a
+      >
+      <button id="logout" aria-label="Keluar">
+        <i data-feather="log-out"></i>
+      </button>
+    </header>
+
+    <aside class="side" id="side">
+      <div class="user">
+        <div class="avatar" id="avatar">A</div>
+        <div><b id="uname">Administrator</b><small>Online</small></div>
+      </div>
+      <div class="mh">Menu Admin</div>
+      <ul id="menu"></ul>
+    </aside>
+
+    <main id="view"></main>
+
+    <div class="ov" id="ov">
+      <div class="md" role="dialog" aria-modal="true" aria-labelledby="mt">
+        <h3 id="mt"></h3>
+        <form id="form"></form>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script src="assets/admin.js?v=20261207c"></script>
+  </body>
+</html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PPDB 2027-2028 | MI Cemanggal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@100;300&family=Roboto:wght@400;500;700&family=Ubuntu:wght@300;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- fav icon -->
+    <link rel="icon" type="image/png" href="assets/img/logo-mi.png" />
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/ppdb.css" />
+  </head>
+  <body class="ppdb-page">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <a href="../index.html" class="navbar-logo">MI Cemanggal</a>
+      <div class="navbar-nav">
+        <a href="../index.html#home">Home</a>
+
+        <div class="nav-dropdown">
+          <button
+            class="dropdown-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Profil <span class="dropdown-arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="profil.html">Profil Madrasah</a>
+            <a href="../index.html#visi-misi">Visi dan Misi</a>
+            <a href="../index.html#struktur">Struktur Organisasi</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button
+            class="dropdown-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Publikasi <span class="dropdown-arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="berita.html">Berita</a>
+            <a href="galeri.html">Galeri</a>
+            <a href="../index.html#agenda">Agenda Kegiatan</a>
+          </div>
+        </div>
+
+        <a href="pages/ppdb.html" id="ppdb,daftar">PPDB</a>
+      </div>
+      <div class="navbar-extra">
+        <a href="#" id="search"><i data-feather="search"></i></a>
+        <a href="#" id="akun"><i data-feather="user"></i></a>
+        <a href="#" id="menu"><i data-feather="menu"></i></a>
+      </div>
+    </nav>
+
+    <!-- Konten PPDB -->
+    <main class="ppdb-section">
+      <article class="ppdb-card">
+        <header class="ppdb-header">
+          <h1 id="ppdbJudul">PPDB 2027-2028</h1>
+        </header>
+
+        <div class="ppdb-body">
+          <!-- Kontak panitia (sesuai screenshot) -->
+          <div class="ppdb-kontak" id="kontak">
+            <p>Silakan hubungi</p>
+
+            <a
+              href="https://wa.me/+6283104486881"
+              class="btn-wa"
+              id="btnWa"
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="fa-brands fa-whatsapp"></i> Panitia PPDB
+            </a>
+
+            <p>
+              Untuk informasi lebih lanjut, apabila tombol di atas tidak
+              berfungsi, silakan hubungi nomor
+              <strong id="nomorTampil">0831-0448-6881</strong>.
+              <button type="button" class="btn-copy" id="btnCopy">
+                <i data-feather="copy"></i> <span>Salin nomor</span>
+              </button>
+            </p>
+          </div>
+
+          <!-- Alur pendaftaran -->
+          <h2 class="ppdb-subtitle reveal">Alur Pendaftaran</h2>
+          <ol class="alur-list">
+            <li class="reveal">
+              <span class="alur-no">1</span>
+              <div>
+                <h3>Hubungi Panitia</h3>
+                <p>
+                  Hubungi panitia PPDB melalui WhatsApp untuk mendapatkan
+                  informasi dan formulir pendaftaran.
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="alur-no">2</span>
+              <div>
+                <h3>Lengkapi Berkas</h3>
+                <p>
+                  Siapkan dan serahkan berkas persyaratan kepada panitia di
+                  madrasah.
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="alur-no">3</span>
+              <div>
+                <h3>Verifikasi Data</h3>
+                <p>
+                  Panitia memeriksa kelengkapan berkas dan data calon murid.
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="alur-no">4</span>
+              <div>
+                <h3>Pengumuman &amp; Daftar Ulang</h3>
+                <p>
+                  Calon murid yang diterima melakukan daftar ulang sesuai
+                  jadwal.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <!-- Syarat (accordion) -->
+          <h2 class="ppdb-subtitle reveal" id="syarat">Syarat Pendaftaran</h2>
+          <div class="accordion reveal">
+            <div class="acc-item open">
+              <button type="button" class="acc-head" aria-expanded="true">
+                Persyaratan Umum <i data-feather="chevron-down"></i>
+              </button>
+              <div class="acc-body">
+                <ul>
+                  <li>
+                    Calon murid berusia minimal 7 tahun pada awal tahun ajaran.
+                  </li>
+                  <li>Bersedia mengikuti seluruh tata tertib madrasah.</li>
+                  <li>
+                    Orang tua/wali bersedia mendukung kegiatan keagamaan di
+                    madrasah.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button type="button" class="acc-head" aria-expanded="false">
+                Berkas yang Dibawa <i data-feather="chevron-down"></i>
+              </button>
+              <div class="acc-body">
+                <ul>
+                  <li>Fotokopi Akta Kelahiran.</li>
+                  <li>Fotokopi Kartu Keluarga (KK).</li>
+                  <li>Fotokopi KTP orang tua/wali.</li>
+                  <li>Pas foto berwarna merah ukuran 3x4 sebanyak 5 lembar.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button type="button" class="acc-head" aria-expanded="false">
+                Jadwal &amp; Biaya <i data-feather="chevron-down"></i>
+              </button>
+              <div class="acc-body">
+                <ul>
+                  <li>Pendaftaran dibuka: - s.d. - .</li>
+                  <li>Pengumuman: -.</li>
+                  <li>Biaya pendaftaran: Rp 1.300.000</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="sosmed">
+        <a href="https://www.instagram.com/micemanggal/"
+          ><i class="fa-brands fa-instagram fa-xl"></i
+        ></a>
+        <a href="#"><i class="fa-brands fa-facebook-f fa-xl"></i></a>
+        <a href="https://wa.me/+6285800645884"
+          ><i class="fa-brands fa-whatsapp fa-xl"></i
+        ></a>
+      </div>
+      <div class="links">
+        <a href="../index.html#home">Home</a>
+        <a href="profil.html">Profil</a>
+        <a href="berita.html">Publikasi</a>
+        <a href="ppdb.html">PPDB</a>
+      </div>
+      <div class="credit">
+        <p>
+          Created by
+          <a href="https://www.facebook.com/yasin.essamarany">MI Cemanggal</a>
+          | &copy; 2026
+        </p>
+      </div>
+    </footer>
+
+    <button onclick="topFunction()" id="myBtn" title="Go to top">
+      <a href="#" id="#"><i data-feather="chevron-up"></i></a>
+    </button>
+
+    <script>
+      feather.replace();
+    </script>
+    <script
+      src="https://kit.fontawesome.com/7f6201ae28.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/ppdb.js"></script>
+  </body>
+</html>

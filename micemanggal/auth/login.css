@@ -1,0 +1,350 @@
+:root {
+  --navy: #14377d;
+  --ink: #0f1f3d;
+  --mut: #64748b;
+  --bd: #e2e8f0;
+  --bg: #f1f5f9;
+  --gold: #fcd34d;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+}
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* cegah kolom melebar mengikuti isi */
+  place-items: center;
+  padding: 24px;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  font-size: 14px;
+}
+svg.feather {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+}
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+.card {
+  width: 100%;
+  max-width: 1075px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.28);
+}
+.card > * {
+  min-width: 0;
+}
+/* kiri */
+.brand {
+  background: linear-gradient(155deg, #2a1a8c 0%, #2540a8 55%, #2563b8 100%);
+  color: #fff;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 616px;
+}
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #7dd3fc;
+}
+.logo span {
+  color: #f59e0b;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #1e3a8a;
+  margin-bottom: 6px;
+}
+.eyebrow.gold {
+  color: var(--gold);
+}
+.brand h1 {
+  font-size: 38px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 12px 0 16px;
+}
+.lead {
+  color: #cbd5f5;
+  line-height: 1.6;
+  font-size: 15px;
+  max-width: 380px;
+}
+.note {
+  margin-top: 32px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #dbe4ff;
+}
+.note-t {
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.copy {
+  font-size: 12px;
+  color: #a9b8e6;
+}
+/* kanan */
+.form-side {
+  padding: 44px 48px;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 28px;
+}
+.back:hover {
+  background: var(--bg);
+}
+.form-side h2 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: var(--ink);
+}
+.sub {
+  color: var(--mut);
+  font-size: 14px;
+  margin: 6px 0 24px;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  background: var(--bg);
+  padding: 6px;
+  border-radius: 14px;
+  margin-bottom: 24px;
+}
+.tab {
+  background: transparent;
+  color: var(--mut);
+  padding: 11px;
+  border-radius: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.tab.on {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+.fld {
+  margin-bottom: 18px;
+}
+.fld label {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.fld input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  font-size: 16px;
+  color: var(--ink);
+  background: #fff;
+}
+.fld input::placeholder {
+  color: #a3aebf;
+}
+.fld input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  outline: 0;
+}
+.fld small {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--mut);
+}
+.pw {
+  position: relative;
+}
+.pw input {
+  padding-right: 48px;
+}
+.pw button {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  height: 40px;
+  width: 40px;
+  background: transparent;
+  color: var(--mut);
+  border-radius: 8px;
+}
+.pw button:hover {
+  background: var(--bg);
+}
+.alert {
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  margin-bottom: 16px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.alert.ok {
+  background: #f0fdf4;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+.go {
+  width: 100%;
+  height: 52px;
+  margin-top: 6px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  transition: background 0.2s;
+}
+.go:hover:not(:disabled) {
+  background: #0f2d6b;
+}
+.go:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.help {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13.5px;
+  color: var(--mut);
+}
+.help a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+}
+@media (max-width: 860px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 20px;
+  }
+  .brand {
+    min-height: 0;
+    padding: 28px 24px;
+    gap: 16px;
+  }
+  .brand h1 {
+    font-size: 26px;
+    margin: 8px 0 10px;
+  }
+  .lead {
+    font-size: 14px;
+    max-width: none;
+  }
+  .note,
+  .copy {
+    display: none;
+  }
+  .form-side {
+    padding: 28px 22px 32px;
+  }
+  .form-side h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+    align-items: start;
+  }
+  .card {
+    border-radius: 16px;
+  }
+  .brand {
+    padding: 22px 20px;
+  }
+  .brand h1 {
+    font-size: 22px;
+  }
+  .form-side {
+    padding: 22px 18px 26px;
+  }
+  .back {
+    margin-bottom: 18px;
+  }
+
+  /* tab peran: ikon disembunyikan agar tiga tombol muat */
+  .tabs {
+    gap: 4px;
+    padding: 4px;
+  }
+  .tab {
+    padding: 10px 4px;
+    font-size: 13px;
+    gap: 0;
+  }
+  .tab svg {
+    display: none;
+  }
+
+  .fld input {
+    height: 46px;
+    font-size: 16px; /* 16px mencegah iOS memperbesar layar saat input difokus */
+  }
+  .go {
+    height: 50px;
+  }
+}

@@ -1,0 +1,652 @@
+/* =========================================
+   TAMBAHAN PANEL BENDAHARA: ringkasan per sumber dana & halaman SPP
+   Dimuat SETELAH bendahara.css (lihat bendahara.html)
+   ========================================= */
+
+/* judul bagian */
+.ph.sec {
+  margin: 4px 0 10px;
+}
+h2.st {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* kartu ringkasan per sumber dana */
+.src-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.src-card {
+  background: #fff;
+  border-radius: var(--r);
+  box-shadow: var(--sh);
+  padding: 16px 18px 14px;
+  border-top: 4px solid var(--g);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.src-card.sekolah {
+  border-top-color: var(--gold);
+}
+.src-card.spp,
+.src-card.administrasi {
+  border-top-color: #0f766e;
+}
+.sc-h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.sc-h b {
+  display: block;
+  font-size: 15px;
+  color: var(--primary);
+  line-height: 1.3;
+}
+.sc-h small {
+  color: var(--mut);
+  font-size: 11.5px;
+}
+.sc-i {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--gb);
+  color: var(--g);
+  flex-shrink: 0;
+}
+.src-card.sekolah .sc-i {
+  background: #fef9c3;
+  color: #a16207;
+}
+.src-card.spp .sc-i,
+.src-card.administrasi .sc-i {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+.sc-r {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mut);
+}
+.sc-r b {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.sc-r.tot {
+  border-top: 1px dashed var(--bd);
+  padding-top: 8px;
+  color: var(--tx);
+  font-weight: 600;
+}
+.sc-r.tot b {
+  font-size: 17px;
+  color: var(--primary);
+}
+.sc-m {
+  font-size: 11.5px;
+  color: var(--mut);
+}
+.sc-err {
+  font-size: 12.5px;
+  color: #b91c1c;
+  background: var(--redl);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.sc-a {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--g2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sc-a:hover {
+  color: var(--primary);
+}
+.stat .ic.c,
+.stat .ic.a {
+  flex-shrink: 0;
+}
+
+/* form SPP */
+.fg2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 6px;
+}
+.fg select {
+  background: #fff;
+}
+.sppprev {
+  background: var(--gl);
+  border: 1px solid var(--gb);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--g);
+  line-height: 1.7;
+}
+.sppprev b {
+  color: var(--primary);
+}
+.sppprev.bad {
+  background: var(--redl);
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+/* kotak peringatan */
+.warnbox {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #854d0e;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+.warnbox p {
+  margin-top: 4px;
+}
+.warnbox code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .fg2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .src-card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+  .sc-a,
+  .tabs,
+  .sek-ctrl,
+  .sync-bar,
+  .pdf-bar,
+  .adm-filters {
+    display: none !important;
+  }
+  .src-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Administrasi Murid: tabs, status, cicilan & PDF ---------- */
+.sync-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--gl);
+  border: 1px solid var(--gb);
+  color: var(--g);
+  border-radius: 11px;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  margin-bottom: 14px;
+}
+.sync-bar b {
+  color: var(--primary);
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  background: #fff;
+  padding: 10px 12px;
+  border-radius: var(--r);
+  box-shadow: var(--sh);
+  border: 1px solid var(--bd);
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: var(--gl);
+  border: 1px solid transparent;
+  color: var(--g);
+  font-weight: 500;
+  font-size: 13.5px;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+.tab:hover {
+  background: var(--gb);
+  color: var(--primary);
+}
+.tab.on {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(0, 80, 0, 0.22);
+}
+.tab .cnt {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #fef9c3;
+  color: #854d0e;
+}
+.tab.on .cnt {
+  background: var(--hv);
+  color: var(--primary);
+}
+.btn.pdf {
+  background: #b91c1c;
+  color: #fff;
+}
+.btn.pdf:hover {
+  background: #991b1b;
+}
+.sub-meta {
+  display: block;
+  font-size: 11.5px;
+  color: var(--mut);
+  font-weight: 400;
+  margin-top: 2px;
+}
+.tag.b {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.seg.seg3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.seg input:checked + span.warn {
+  border-color: var(--gold);
+  background: #fef9c3;
+  color: #854d0e;
+}
+.pay-box {
+  background: var(--gl);
+  border: 1px solid var(--gb);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.pay-box div {
+  font-size: 12px;
+  color: var(--mut);
+}
+.pay-box b {
+  display: block;
+  font-size: 15px;
+  color: var(--primary);
+  margin-top: 2px;
+}
+.pay-box .sisa b {
+  color: var(--red);
+}
+.pay-box .sisa.ok b {
+  color: var(--g2);
+}
+.cicil-head {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  margin: 4px 0 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.cicil-tw {
+  max-height: 190px;
+  overflow: auto;
+  margin-bottom: 14px;
+}
+.cicil-tw table {
+  min-width: 460px;
+  font-size: 12.5px;
+}
+.pdf-bar {
+  background: var(--gl);
+  border: 1px solid var(--gb);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pdf-bar label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary);
+}
+/* Pengaturan harga pasti & kontrol SPP bulanan */
+.cfg-card {
+  background: var(--gl);
+  border: 1px solid var(--gb);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.cfg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.cfg-head b {
+  font-size: 14px;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cfg-head small {
+  color: var(--mut);
+  font-size: 12px;
+}
+.cfg-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.cfg-spp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.cfg-f {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 130px;
+}
+.cfg-f.cfg-f-sm {
+  min-width: 82px;
+}
+.cfg-f.grow {
+  flex: 1 1 180px;
+  min-width: 170px;
+}
+.cfg-spp-grid .cfg-f {
+  min-width: 0;
+}
+.cfg-f label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--g);
+}
+.cfg-f input,
+.cfg-f select {
+  padding: 8px 10px;
+  border: 1px solid var(--bd);
+  border-radius: 9px;
+  background: #fff;
+  font-size: 13px;
+}
+.cfg-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.m-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.m-pill.ok {
+  background: var(--gb);
+  color: var(--g);
+}
+.m-pill.due {
+  background: var(--redl);
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  cursor: pointer;
+}
+.m-pill.due:hover {
+  background: #fee2e2;
+}
+.tag.auto {
+  background: #eef2ff;
+  color: #3730a3;
+}
+.price-tw {
+  margin-top: 10px;
+  max-height: 220px;
+  overflow: auto;
+  background: #fff;
+}
+.price-tw table {
+  min-width: 520px;
+  font-size: 12.5px;
+}
+.sec-sep {
+  margin-top: 18px;
+}
+.adm-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.adm-bar .tools {
+  flex: 1;
+}
+.adm-bar .tools-r {
+  flex: 0 0 auto;
+}
+.adm-filters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.adm-filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--tx);
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+}
+.adm-filters select:focus {
+  outline: 0;
+  border-color: var(--g2);
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+}
+@media (max-width: 768px) {
+  .adm-filters {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .adm-filters select {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 150px;
+  }
+}
+.adm-warn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cfg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.cfg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.cfg-box {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cfg-box .bb {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.cfg-act {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+.cfg-sub {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--bd);
+}
+.tabs.adm-tabs .tab {
+  flex: 1 1 0;
+  min-width: max-content;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+@media (max-width: 980px) {
+  .cfg-grid,
+  .cfg-spp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .seg.seg3,
+  .pay-box {
+    grid-template-columns: 1fr;
+  }
+}
+.ro-bar {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  margin-bottom: 12px;
+}
+.ro-txt {
+  font-size: 12px;
+  color: var(--mut);
+  font-style: italic;
+}
+
+/* Keuangan Sekolah: tab kategori & input data 2 baris simetris */
+.sek-ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--bd);
+}
+.tabs.sek-tabs {
+  margin-bottom: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tabs.sek-tabs .tab {
+  flex: 1 1 0;
+  min-width: max-content;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.tools.sek-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+  width: 100%;
+}
+.tools.sek-tools .btn {
+  height: 36px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  gap: 5px;
+  white-space: nowrap;
+}
+.tools.sek-tools .btn svg.feather {
+  width: 14px;
+  height: 14px;
+}
+.tools.sek-tools input[type="search"] {
+  flex: 1 1 110px;
+  min-width: 100px;
+  max-width: none;
+  height: 36px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+.tools.sek-tools select {
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  font-size: 12.5px;
+}
+@media (max-width: 768px) {
+  .tools.sek-tools input[type="search"] {
+    min-width: 100%;
+  }
+}

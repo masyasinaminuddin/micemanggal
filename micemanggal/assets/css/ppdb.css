@@ -1,0 +1,340 @@
+/* =========================================
+   HALAMAN PPDB (pages/ppdb.html)
+   Dimuat SETELAH style.css
+   Font memakai px agar tidak terpengaruh
+   html font-size di style.css
+   ========================================= */
+
+.ppdb-page {
+  background-color: #f8fafc;
+}
+
+/* Font (menimpa "*" Georgia; ikon <i> tidak ikut diubah) */
+.ppdb-card,
+.ppdb-card *:not(i) {
+  font-family: "Roboto", sans-serif;
+}
+
+.ppdb-section {
+  padding: 120px 5% 70px;
+  min-height: 85vh;
+}
+
+/* Kartu utama */
+.ppdb-card {
+  max-width: 1280px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* Header hijau muda */
+.ppdb-header {
+  background-color: #e8fdf3;
+  border-bottom: 1px solid #c8f0dc;
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.ppdb-header h1 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #005030;
+  line-height: 1.2;
+}
+
+/* Isi */
+.ppdb-body {
+  padding: 60px 56px 70px;
+  color: #1f2937;
+}
+
+.ppdb-kontak p {
+  font-size: 19px;
+  line-height: 1.7;
+  color: #1f2937;
+  margin-bottom: 18px;
+  max-width: 640px;
+}
+
+.ppdb-kontak strong {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Tombol WhatsApp */
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px 5px;
+  padding: 14px 36px;
+  background-color: #25d366;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.btn-wa i {
+  font-size: 24px;
+}
+
+.btn-wa:hover {
+  background-color: #1ebe5b;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(37, 211, 102, 0.4);
+}
+
+/* Tombol salin nomor */
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #15803d;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: all 0.2s ease;
+}
+
+.btn-copy svg {
+  width: 14px;
+  height: 14px;
+}
+
+.btn-copy:hover {
+  background-color: #dcfce7;
+}
+
+.btn-copy.copied {
+  background-color: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+/* Sub judul */
+.ppdb-subtitle {
+  position: relative;
+  font-size: 28px;
+  font-weight: 700;
+  color: #14532d;
+  margin: 56px 0 26px;
+  padding-bottom: 12px;
+}
+
+.ppdb-subtitle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: #eab308;
+}
+
+/* Alur pendaftaran */
+.alur-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.alur-list li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 22px;
+  background-color: #f0fdf4;
+  border: 1px solid #dcfce7;
+  border-radius: 12px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.alur-list li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(22, 101, 52, 0.12);
+}
+
+.alur-no {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #005030;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 18px;
+  border-radius: 50%;
+}
+
+.alur-list h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #14532d;
+  margin-bottom: 4px;
+}
+
+.alur-list p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+/* Accordion syarat */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.acc-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.acc-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #14532d;
+  background-color: #f0fdf4;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.acc-head:hover {
+  background-color: #dcfce7;
+}
+
+.acc-head svg {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  transition: transform 0.3s ease;
+}
+
+.acc-item.open .acc-head svg {
+  transform: rotate(180deg);
+}
+
+.acc-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.acc-body ul {
+  padding: 18px 22px 22px 42px;
+}
+
+.acc-body li {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+/* Animasi muncul saat scroll */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.js-reveal .reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .ppdb-body {
+    padding: 48px 32px 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ppdb-section {
+    padding: 100px 4% 50px;
+  }
+
+  .ppdb-header {
+    padding: 44px 16px;
+  }
+
+  .ppdb-header h1 {
+    font-size: 32px;
+  }
+
+  .ppdb-body {
+    padding: 32px 20px 44px;
+  }
+
+  .ppdb-kontak p {
+    font-size: 17px;
+  }
+
+  .btn-wa {
+    margin-left: 0;
+    font-size: 17px;
+    padding: 13px 30px;
+  }
+
+  .ppdb-subtitle {
+    font-size: 23px;
+    margin-top: 44px;
+  }
+
+  .alur-list {
+    grid-template-columns: 1fr;
+  }
+
+  .acc-head {
+    font-size: 16px;
+  }
+
+  .acc-body li {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .acc-body,
+  .acc-head svg {
+    transition: none;
+  }
+}
